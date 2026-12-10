@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free TV pour Samsung Tizen 2017</title>
-<meta name="description" content="Le client Free TV sur les TV Samsung 2017 (Tizen 3.0) : direct en 1080p, Replay, Free Ciné et guide TV à la télécommande.">
-<meta property="og:title" content="Free TV pour Samsung Tizen 2017">
-<meta property="og:description" content="Direct en 1080p, Replay, Free Ciné et guide TV à la télécommande, sur une TV Samsung de 2017.">
+<title>Free TV pour Samsung Tizen</title>
+<meta name="description" content="Le client Free TV sur les TV Samsung sous Tizen 3.0 : direct en 1080p, Replay, Free Ciné et guide TV à la télécommande.">
+<meta property="og:title" content="Free TV pour Samsung Tizen">
+<meta property="og:description" content="Direct en 1080p, Replay, Free Ciné et guide TV à la télécommande, sur une TV Samsung sous Tizen 3.0.">
 <meta property="og:image" content="https://mrddream.github.io/FreeTV_Tizen/mockups/chaines.png">
 <style>
   :root {
@@ -100,7 +100,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#">Free TV · Tizen 2017</a>
+    <a class="brand" href="#">Free TV · Tizen</a>
     <nav>
       <a href="#apercu">Aperçu</a>
       <a href="#tv">TV testée</a>
@@ -114,9 +114,9 @@
 <main>
   <div class="hero">
     <div class="wrap">
-      <h1>Free TV sur votre <span>TV Samsung 2017</span></h1>
-      <p>L'application officielle n'existe qu'à partir des modèles 2018. Ce projet adapte le client
-        Free TV aux TV Samsung 2017 (Tizen 3.0) : direct en 1080p, Replay, Free Ciné et guide TV,
+      <h1>Free TV sur votre <span>TV Samsung Tizen</span></h1>
+      <p>L'application officielle n'est pas proposée sur toutes les TV Samsung. Ce projet adapte le
+        client Free TV aux TV sous Tizen 3.0 : direct en 1080p, Replay, Free Ciné et guide TV,
         le tout à la télécommande.</p>
       <div class="btns">
         <a class="btn primary" href="#installation">Installer</a>
@@ -131,14 +131,14 @@
   <section>
     <div class="wrap">
       <h2>Ce que fait l'app</h2>
-      <p class="lead">C'est le site officiel tv.free.fr, recompilé pour le moteur web de 2017 et rendu utilisable à la télécommande.</p>
+      <p class="lead">C'est le site officiel tv.free.fr, recompilé pour l'ancien moteur web de la TV et rendu utilisable à la télécommande.</p>
       <div class="grid">
         <div class="card"><h3>Direct en 1080p</h3><p>Le HEVC est préféré : la lecture monte en 1080p à 14,8 Mb/s, quand les navigateurs de PC plafonnent à 720p.</p></div>
         <div class="card"><h3>Tout à la télécommande</h3><p>Flèches, OK et Retour partout. Retour ramène à la même page, la même saison et le même épisode.</p></div>
         <div class="card"><h3>Zapping et numéros</h3><p>Chaîne + / − et pavé numérique, même hors du lecteur.</p></div>
         <div class="card"><h3>Avance rapide</h3><p>⏪ / ⏩ par 30 s, Gauche / Droite par 10 s, avec accélération au maintien.</p></div>
         <div class="card"><h3>Connexion par QR code</h3><p>Un code à 5 caractères et un QR code à valider depuis le téléphone, compte Free Mobile ou Freebox.</p></div>
-        <div class="card"><h3>Allégée pour 2017</h3><p>Pages simplifiées et optimisations mesurées au profileur : jusqu'à 3× plus de processeur libre au chargement.</p></div>
+        <div class="card"><h3>Allégée</h3><p>Pages simplifiées et optimisations mesurées au profileur : jusqu'à 3× plus de processeur libre au chargement.</p></div>
       </div>
     </div>
   </section>
@@ -160,13 +160,13 @@
   <section id="tv">
     <div class="wrap">
       <h2>Téléviseur testé</h2>
-      <p class="lead">Développé et validé sur une seule TV ; les autres Samsung 2017 ont le même système.</p>
+      <p class="lead">Développé et validé sur une seule TV ; les autres TV Samsung sous Tizen 3.0 ont le même système.</p>
       <table>
-        <tr><th>Modèle</th><td><strong>Samsung UE49MU6655</strong> (2017, 49″, UHD, incurvé)</td></tr>
+        <tr><th>Modèle</th><td><strong>Samsung UE49MU6655</strong> (49″, UHD, incurvé)</td></tr>
         <tr><th>Système</th><td>Tizen 3.0, moteur web Chromium 47</td></tr>
         <tr><th>DRM</th><td>Widevine matériel</td></tr>
         <tr><th>Résultat</th><td>Direct jusqu'en 1080p HEVC à 14,8 Mb/s, Replay, Free Ciné, guide, zapping</td></tr>
-        <tr><th>Autres modèles</th><td>Samsung 2017 (séries MU, Q, M…) : devraient fonctionner, sans garantie. 2018 et plus récents : utilisez l'application officielle.</td></tr>
+        <tr><th>Autres modèles</th><td>TV Samsung sous Tizen 3.0 : devraient fonctionner, sans garantie. Si l'application officielle Free TV est disponible sur votre TV, préférez-la.</td></tr>
       </table>
     </div>
   </section>
@@ -225,7 +225,7 @@ npm run install-tv &amp;&amp; npm run launch</code></pre>
       </ol>
       <div class="callout">
         <p><strong>Pourquoi pas de fichier prêt à installer ?</strong> Il contiendrait le code du site de Free, qui ne peut pas être redistribué. La release fournit le code source et l'app <strong>Diagnostic</strong>, qui vérifie les DRM et les codecs de votre TV.</p>
-        <p><strong>Et par clé USB ?</strong> Samsung indique qu'un <code>.wgt</code> ne s'installe pas par USB. Un dossier <code>userwidget</code> à la racine de la clé fonctionne sur certains modèles 2017, sans garantie.</p>
+        <p><strong>Et par clé USB ?</strong> Samsung indique qu'un <code>.wgt</code> ne s'installe pas par USB. Un dossier <code>userwidget</code> à la racine de la clé fonctionne sur certains modèles, sans garantie.</p>
       </div>
       <p class="note">Dépannage, détails techniques et debug : voir le <a href="https://github.com/MrDDream/FreeTV_Tizen#readme">README</a>.</p>
     </div>
