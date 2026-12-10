@@ -1,0 +1,46 @@
+{
+  "name": "freetv-tizen",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Client Free TV (tv.free.fr recompilé) pour TV Samsung 2017 : Tizen 3.0 / Chromium 47",
+  "homepage": "https://mrddream.github.io/FreeTV_Tizen/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MrDDream/FreeTV_Tizen.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "fetch": "node scripts/fetch-site.mjs",
+    "build": "node scripts/build.mjs",
+    "icon": "node scripts/make-icon.mjs",
+    "mockups": "node scripts/mockups.mjs",
+    "cert": "node scripts/tizen.mjs cert",
+    "package": "node scripts/tizen.mjs package",
+    "install-tv": "node scripts/tizen.mjs install",
+    "install-diag": "node scripts/tizen.mjs install diag",
+    "launch": "node scripts/tizen.mjs launch",
+    "launch-diag": "node scripts/tizen.mjs launch diag",
+    "debug": "node scripts/tizen.mjs debug",
+    "all": "npm run fetch && npm run build && npm run package",
+    "logs": "node scripts/logserver.mjs"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.17",
+    "@babel/preset-env": "^7.29.17",
+    "@resvg/resvg-js": "^2.6.2",
+    "abortcontroller-polyfill": "^1.7.8",
+    "acorn": "^8.19.0",
+    "autoprefixer": "^10.7.1",
+    "core-js": "^3.51.0",
+    "esbuild": "^0.28.2",
+    "immer": "^9.0.21",
+    "intersection-observer": "^0.12.2",
+    "postcss": "^8.5.34",
+    "qrcode-generator": "^2.0.4",
+    "regenerator-runtime": "^0.14.1",
+    "resize-observer-polyfill": "^1.5.1"
+  }
+}

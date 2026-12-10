@@ -1,0 +1,98 @@
+/* Surcouches propres à l'app TV (focus télécommande, curseur, console, messages) */
+/* Sélection télécommande : anneau flottant unique (voir nav.js, syncRing) */
+#ftv-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+  box-sizing: border-box;
+  border: 3px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35), 0 6px 18px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  /* Pas d'animation de taille ni de position (effet « bulle ») : seulement un fondu */
+  -webkit-transition: opacity 0.12s;
+  transition: opacity 0.12s;
+}
+body.ftv-cursor-mode #ftv-ring { display: none; }
+#ftv-cursor {
+  display: none;
+  position: fixed;
+  z-index: 2147483646;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  border-left: 14px solid transparent;
+  border-right: 14px solid transparent;
+  border-bottom: 28px solid #ffd400;
+  transform: translate(-14px, 0) rotate(-25deg);
+  -webkit-transform: translate(-14px, 0) rotate(-25deg);
+  filter: drop-shadow(0 0 3px #000);
+}
+.ftv-cursor-mode #ftv-cursor { display: block; }
+#ftv-toast {
+  display: none;
+  position: fixed;
+  left: 50%;
+  bottom: 60px;
+  z-index: 2147483647;
+  padding: 14px 28px;
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  font: 26px sans-serif;
+  border-radius: 10px;
+  transform: translateX(-50%);
+  -webkit-transform: translateX(-50%);
+}
+#ftv-debug {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 55%;
+  z-index: 2147483645;
+  overflow: hidden;
+  padding: 10px 16px;
+  background: rgba(0, 0, 0, 0.92);
+  color: #ddd;
+  font: 16px/1.3 monospace;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+#ftv-debug .ftv-debug-title { color: #7cf; margin-bottom: 6px; }
+#ftv-debug .ftv-error { color: #f66; }
+#ftv-debug .ftv-warn { color: #fc4; }
+
+/* Écran d'appairage (connexion par code) */
+#ftv-pair {
+  position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 2147483640;
+  background: radial-gradient(ellipse at 20% 30%, #3a0a12 0%, #0b0b0f 70%);
+  color: #fff; font-family: Nunito, sans-serif;
+}
+#ftv-pair .ftv-pair-box {
+  position: absolute; left: 50%; top: 50%; width: 92%; max-width: 1500px;
+  -webkit-transform: translate(-50%, -50%); transform: translate(-50%, -50%);
+  display: -webkit-box; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center;
+}
+#ftv-pair .ftv-pair-qr { width: 400px; height: 400px; background: #fff; border-radius: 20px; padding: 10px; margin-right: 60px; -webkit-flex-shrink: 0; flex-shrink: 0; }
+#ftv-pair .ftv-pair-qr svg { width: 100%; height: 100%; }
+#ftv-pair h1 { font-size: 56px; margin: 0 0 30px; }
+#ftv-pair ol { font-size: 32px; line-height: 1.5; padding-left: 40px; margin: 0; }
+#ftv-pair li { margin-bottom: 22px; }
+#ftv-pair .ftv-pair-url { color: #ffd400; }
+#ftv-pair .ftv-pair-code { font-size: 96px; font-weight: bold; letter-spacing: 12px; color: #ffd400; margin-top: 6px; }
+#ftv-pair .ftv-pair-status { font-size: 28px; color: #aaa; margin-top: 20px; }
+#ftv-pair .ftv-pair-error { color: #f77; }
+#ftv-pair .ftv-pair-hint { font-size: 24px; color: #777; margin-top: 30px; }
+
+/* Lecteur : Chromium 47 ne résout pas width/height 100 % de la vidéo dans le conteneur flex
+   de Shaka (elle restait à sa taille native 1280×720) → positionnement absolu plein cadre. */
+.PlayerPageLayout .shaka-video-container { width: 100%; height: 100%; }
+.PlayerPageLayout #PlayerVideoElement { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+
+/* Pied de page (liens légaux, réseaux sociaux) : inutile sur TV */
+.Footer { display: none !important; }
+
+/* Liste déroulante du site (choix de saison…) : option sélectionnée à la télécommande */
+.SelectMenuItem.ftv-focus { background-color: #505050; }

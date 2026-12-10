@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>FreeTV Diagnostic</title>
+  <!-- Fourni par le runtime Samsung (webapis.avplay, productinfo…) -->
+  <script src="$WEBAPIS/webapis/webapis.js"></script>
+  <style>
+    html, body { margin: 0; background: #111; color: #eee; font: 22px/1.35 sans-serif; }
+    #wrap { padding: 30px 50px; }
+    h1 { font-size: 34px; margin: 0 0 10px; }
+    #hint { color: #aaa; margin-bottom: 14px; }
+    #summary { font-size: 28px; padding: 14px 18px; margin-bottom: 16px; background: #222; border-left: 8px solid #888; }
+    table { border-collapse: collapse; width: 100%; }
+    td { padding: 3px 10px; border-bottom: 1px solid #2a2a2a; vertical-align: top; }
+    td.k { width: 34%; color: #bbb; }
+    .ok { color: #5d5; } .ko { color: #f66; } .warn { color: #fc4; } .pending { color: #888; }
+    #list { max-height: 760px; overflow: hidden; }
+  </style>
+</head>
+<body>
+  <div id="wrap">
+    <h1>FreeTV – diagnostic de compatibilité</h1>
+    <div id="hint">Haut/Bas : défiler · Retour : quitter · Prendre une photo de l'écran et l'envoyer à Claude</div>
+    <div id="summary">Tests en cours…</div>
+    <div id="list"><table id="results"></table></div>
+  </div>
+  <script src="log-config.js"></script>
+  <script src="diag.js"></script>
+</body>
+</html>
