@@ -53,10 +53,36 @@
   .card h3 { margin: 0 0 6px; font-size: 18px; }
   .card p { margin: 0; color: var(--muted); font-size: 15px; }
 
-  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
-  figure { margin: 0; }
-  figure img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--line); }
-  figcaption { color: var(--muted); font-size: 15px; margin-top: 8px; }
+  /* Carrousel de l'aperçu : défilement natif (glisser au doigt) + boutons, points et flèches du clavier */
+  .carousel { position: relative; max-width: 960px; margin: 0 auto; }
+  .track {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+    border-radius: 12px; scrollbar-width: none;
+  }
+  .track::-webkit-scrollbar { display: none; }
+  .track:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .slide { flex: 0 0 100%; margin: 0; scroll-snap-align: center; }
+  .slide img { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--line); }
+  .slide figcaption { color: var(--muted); font-size: 16px; margin-top: 12px; text-align: center; }
+  .slide figcaption strong { color: var(--text); }
+  .nav-btn {
+    position: absolute; top: calc(50% - 22px); transform: translateY(-50%); z-index: 1;
+    width: 48px; height: 48px; border-radius: 50%; border: 1px solid #3a3a3a; cursor: pointer;
+    background: rgba(18,18,18,.82); color: var(--text); font-size: 26px; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s;
+  }
+  .nav-btn:hover, .nav-btn:focus-visible { background: var(--accent); color: #161616; outline: none; }
+  .nav-btn.prev { left: -24px; }
+  .nav-btn.next { right: -24px; }
+  .dots { display: flex; justify-content: center; gap: 10px; margin-top: 18px; }
+  .dots button {
+    width: 10px; height: 10px; padding: 0; border-radius: 999px; border: 0; cursor: pointer;
+    background: #444; transition: width .2s, background .2s;
+  }
+  .dots button[aria-current="true"] { width: 28px; background: var(--accent); }
+  @media (max-width: 1060px) { .nav-btn.prev { left: 10px; } .nav-btn.next { right: 10px; } }
+  @media (max-width: 640px) { .nav-btn { width: 38px; height: 38px; font-size: 20px; } }
+  @media (prefers-reduced-motion: reduce) { .track { scroll-behavior: auto; } }
   .note { color: var(--muted); font-size: 14px; margin-top: 18px; }
 
   table { width: 100%; border-collapse: collapse; background: var(--panel); border-radius: var(--radius); overflow: hidden; }
@@ -146,12 +172,18 @@
   <section id="apercu">
     <div class="wrap">
       <h2>Aperçu</h2>
-      <p class="lead">La mise en page de l'app, écran par écran.</p>
-      <div class="gallery">
-        <figure><img src="mockups/accueil.png" alt="Maquette de la page Pour vous" loading="lazy" width="1280" height="720"><figcaption><strong>Pour vous</strong> : commence directement à « Reprendre ».</figcaption></figure>
-        <figure><img src="mockups/fiche.png" alt="Maquette d'une fiche Replay avec le choix de saison" loading="lazy" width="1280" height="720"><figcaption><strong>Replay</strong> : saison et épisode retrouvés au retour.</figcaption></figure>
-        <figure><img src="mockups/lecteur.png" alt="Maquette du lecteur avec la barre de lecture et l'avance rapide" loading="lazy" width="1280" height="720"><figcaption><strong>Lecteur</strong> : barre de lecture et avance à la télécommande.</figcaption></figure>
-        <figure><img src="mockups/appairage.png" alt="Maquette de l'écran de connexion par code et QR code" loading="lazy" width="1280" height="720"><figcaption><strong>Connexion</strong> : code et QR code depuis le téléphone.</figcaption></figure>
+      <p class="lead">La mise en page de l'app, écran par écran : faites défiler avec les flèches ou au doigt.</p>
+      <div class="carousel" role="region" aria-roledescription="carrousel" aria-label="Aperçu de l'app">
+        <button class="nav-btn prev" type="button" aria-label="Écran précédent">‹</button>
+        <div class="track" tabindex="0">
+          <figure class="slide" aria-label="1 sur 5"><img src="mockups/chaines.png" alt="Maquette de la page Chaînes : grille des directs" width="1280" height="720"><figcaption><strong>Chaînes</strong> : la grille des directs, sélection à la télécommande.</figcaption></figure>
+          <figure class="slide" aria-label="2 sur 5"><img src="mockups/accueil.png" alt="Maquette de la page Pour vous" loading="lazy" width="1280" height="720"><figcaption><strong>Pour vous</strong> : commence directement à « Reprendre ».</figcaption></figure>
+          <figure class="slide" aria-label="3 sur 5"><img src="mockups/fiche.png" alt="Maquette d'une fiche Replay avec le choix de saison" loading="lazy" width="1280" height="720"><figcaption><strong>Replay</strong> : saison et épisode retrouvés au retour.</figcaption></figure>
+          <figure class="slide" aria-label="4 sur 5"><img src="mockups/lecteur.png" alt="Maquette du lecteur avec la barre de lecture et l'avance rapide" loading="lazy" width="1280" height="720"><figcaption><strong>Lecteur</strong> : barre de lecture et avance à la télécommande.</figcaption></figure>
+          <figure class="slide" aria-label="5 sur 5"><img src="mockups/appairage.png" alt="Maquette de l'écran de connexion par code et QR code" loading="lazy" width="1280" height="720"><figcaption><strong>Connexion</strong> : code et QR code depuis le téléphone.</figcaption></figure>
+        </div>
+        <button class="nav-btn next" type="button" aria-label="Écran suivant">›</button>
+        <div class="dots" role="group" aria-label="Choisir un écran"></div>
       </div>
       <p class="note">Maquettes avec des visuels et des titres fictifs : les images des programmes et les logos des chaînes appartiennent à leurs ayants droit.</p>
     </div>
@@ -240,5 +272,64 @@ npm run install-tv &amp;&amp; npm run launch</code></pre>
   </div>
 </footer>
 
+<script>
+  // Carrousel : la piste défile nativement (glisser), les boutons, les points et ← → la pilotent,
+  // et il avance seul toutes les 6 s tant qu'on ne s'en sert pas.
+  (function () {
+    var root = document.querySelector('.carousel');
+    var track = root.querySelector('.track');
+    var slides = track.querySelectorAll('.slide');
+    var dots = root.querySelector('.dots');
+    var current = 0, timer = null;
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    slides.forEach(function (_s, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Écran ' + (i + 1));
+      b.addEventListener('click', function () { go(i); stop(); });
+      dots.appendChild(b);
+    });
+
+    function go(i) {
+      current = (i + slides.length) % slides.length;
+      track.scrollTo({ left: slides[current].offsetLeft - track.offsetLeft, behavior: still ? 'auto' : 'smooth' });
+      mark();
+    }
+    function mark() {
+      dots.querySelectorAll('button').forEach(function (b, i) {
+        b.setAttribute('aria-current', i === current ? 'true' : 'false');
+      });
+    }
+    // Suit le défilement au doigt
+    var raf = 0;
+    track.addEventListener('scroll', function () {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(function () {
+        var i = Math.round(track.scrollLeft / track.clientWidth);
+        if (i !== current) { current = i; mark(); }
+      });
+    });
+    root.querySelector('.prev').addEventListener('click', function () { go(current - 1); stop(); });
+    root.querySelector('.next').addEventListener('click', function () { go(current + 1); stop(); });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1); stop(); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(current + 1); stop(); }
+    });
+    ['pointerdown', 'touchstart', 'wheel'].forEach(function (t) {
+      track.addEventListener(t, stop, { passive: true });
+    });
+
+    function start() { if (!still && !timer) timer = setInterval(function () { go(current + 1); }, 6000); }
+    function stop() { clearInterval(timer); timer = null; }
+    root.addEventListener('mouseenter', stop);
+    root.addEventListener('mouseleave', start);
+    root.addEventListener('focusin', stop);
+    document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+
+    mark();
+    start();
+  })();
+</script>
 </body>
 </html>
