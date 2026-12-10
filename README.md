@@ -1,4 +1,4 @@
-# Free TV pour Samsung Tizen 2017
+# Free TV pour Samsung Tizen
 
 L'application officielle Free TV n'existe que pour les TV Samsung **2018 et plus récentes**.
 Ce projet en construit une pour les TV Samsung **2017** (Tizen 3.0, moteur web Chromium 47) :
