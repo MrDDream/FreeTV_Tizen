@@ -37,6 +37,8 @@ async function readEnv() {
       if (m) env[m[1]] = m[2];
     }
   } catch { /* pas de .env */ }
+  // L'environnement l'emporte (ex. « DEV_LOG_URL= npm run build » pour un paquet sans journaux)
+  for (const k of ['DEV_LOG_URL']) if (k in process.env) env[k] = process.env[k];
   return env;
 }
 
