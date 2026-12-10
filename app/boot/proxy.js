@@ -1,7 +1,7 @@
 /*
  * Shim minimal de Proxy pour Chromium 47 (Proxy n'existe qu'à partir de Chrome 49).
  *
- * Il ne couvre que les usages du bundle Free TV :
+ * Il ne couvre que les usages du bundle FreeTV :
  *  - Sentry enveloppe XMLHttpRequest.open/send avec des pièges `apply` (cibles fonctions) ;
  *  - la lib `idb` (Firebase) enveloppe des objets IndexedDB avec des pièges `get`/`set`.
  *

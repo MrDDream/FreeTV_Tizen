@@ -1,11 +1,11 @@
-# Free TV pour Samsung Tizen
+# FreeTV pour Samsung Tizen
 
-L'application officielle Free TV n'existe que pour les TV Samsung **2018 et plus récentes**.
+L'application officielle FreeTV n'existe que pour les TV Samsung **2018 et plus récentes**.
 Ce projet en construit une pour les TV Samsung **2017** (Tizen 3.0, moteur web Chromium 47) :
 direct en 1080p, Replay, Free Ciné, guide TV, le tout à la télécommande.
 
-> Projet personnel, **non affilié à Free ni à Samsung**. Il faut un accès Free TV : abonnement
-> Freebox, forfait Free Mobile qui l'inclut, ou compte Free TV.
+> Projet personnel, **non affilié à Free ni à Samsung**. Il faut un accès FreeTV : abonnement
+> Freebox, forfait Free Mobile qui l'inclut, ou compte FreeTV.
 
 Site du projet : <https://mrddream.github.io/FreeTV_Tizen/>
 
@@ -38,7 +38,7 @@ sans garantie. Les TV 2018 et plus récentes ont l'application officielle.
 
 ## Fonctionnalités
 
-- **Le vrai client Free TV** : c'est le site officiel <https://tv.free.fr/>, recompilé pour
+- **Le vrai client FreeTV** : c'est le site officiel <https://tv.free.fr/>, recompilé pour
   Chromium 47. Aucune API n'est réimplémentée, l'offre et les droits sont ceux de votre compte.
 - **Navigation à la télécommande** sur tout le site, avec un fin contour blanc autour de
   l'élément sélectionné. **Retour** ramène à la page précédente avec la même sélection, le même
@@ -122,7 +122,7 @@ npm run all           # téléchargement du site + build + paquet → dist/FreeT
 npm run install-tv && npm run launch
 ```
 
-L'application **Free TV (perso)** apparaît ensuite dans les applications de la TV.
+L'application **FreeTV (perso)** apparaît ensuite dans les applications de la TV.
 
 **Si la TV refuse l'installation** (erreur de signature ou de privilège), il faut un certificat
 **Samsung** lié à la TV :
@@ -137,7 +137,7 @@ L'app **FreeTV Diagnostic** (`npm run install-diag && npm run launch-diag`, ou l
 release) vérifie sur la TV les DRM (PlayReady / Widevine), MSE et les codecs, l'accès à l'API
 depuis une app empaquetée, et la navigation. Prenez l'écran en photo si le résumé est rouge.
 
-## Connexion (Free Mobile, Freebox ou compte Free TV)
+## Connexion (Free Mobile, Freebox ou compte FreeTV)
 
 « Se connecter » → « Je suis abonné Free » → « Mes identifiants Free Mobile ». La TV affiche un
 **code à 5 caractères et un QR code**. Sur le téléphone, scannez le QR code (ou ouvrez
@@ -214,6 +214,6 @@ plutôt que de produire une app cassée.
 
 ## Mentions
 
-Free, Free TV et OQEE sont des marques de Free ; Samsung et Tizen, de leurs propriétaires
+Free, FreeTV et OQEE sont des marques de Free ; Samsung et Tizen, de leurs propriétaires
 respectifs. Ce dépôt ne contient aucun code, logo ni contenu de Free : seulement les outils qui
-adaptent le site officiel à une TV de 2017, pour un usage personnel avec un accès Free TV valide.
+adaptent le site officiel à une TV de 2017, pour un usage personnel avec un accès FreeTV valide.

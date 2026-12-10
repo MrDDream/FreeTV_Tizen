@@ -140,7 +140,7 @@ const P = {
 function header(active) {
   const tabs = ['Pour vous', 'Chaînes', 'Replay', 'Free Ciné', 'Guide'];
   let x = 210, s = `<rect width="${W}" height="84" fill="#1c1c1c"/>` +
-    text(58, 54, 'Free TV', { size: 30, weight: 700 });
+    text(58, 54, 'FreeTV', { size: 30, weight: 700 });
   for (const t of tabs) {
     const w = t.length * 15 + 60;
     if (t === active) s += `<rect x="${x}" y="17" width="${w}" height="50" rx="25" fill="#fff"/>`;
@@ -299,7 +299,7 @@ function fakeQr(x, y, size) {
 function appairage() {
   let s = `<defs><radialGradient id="bg" cx="0.2" cy="0.3" r="0.9"><stop offset="0" stop-color="#3a0a12"/><stop offset="0.7" stop-color="#0b0b0f"/></radialGradient></defs>` +
     `<rect width="${W}" height="${H}" fill="url(#bg)"/>` + fakeQr(224, 314, 452);
-  s += text(770, 266, 'Connexion à Free TV', { size: 56, weight: 700 }) +
+  s += text(770, 266, 'Connexion à FreeTV', { size: 56, weight: 700 }) +
     text(776, 350, '1. Scannez le QR code avec votre téléphone, ou ouvrez', { size: 32 }) +
     text(810, 398, 'pairing.oqee.net/', { size: 32, weight: 700, fill: '#ffd400' }) +
     text(776, 468, '2. Saisissez le code :', { size: 32 }) +

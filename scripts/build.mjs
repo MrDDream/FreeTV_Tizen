@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Construit l'app Tizen à partir de vendor/site/ (voir fetch-site.mjs) :
- *   build/www/   → app Free TV recompilée pour Chromium 47 (Tizen 3.0)
+ *   build/www/   → app FreeTV recompilée pour Chromium 47 (Tizen 3.0)
  *   build/diag/  → app de diagnostic
  *
  * Étapes : correctifs ciblés du bundle → Babel (ES5) → vérification ES5 (acorn)
@@ -252,7 +252,7 @@ function indexHtml(logUrl, aspects) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=1920">
-  <title>Free TV</title>
+  <title>FreeTV</title>
   <base href="./">
   ${logUrl ? `<script>window.__FTV_LOG_URL__=${JSON.stringify(logUrl)};</script>` : ''}
   <script>window.__FTV_ASPECT__=${JSON.stringify(aspects)};</script>

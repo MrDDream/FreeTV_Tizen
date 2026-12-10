@@ -151,7 +151,7 @@ import qrcode from 'qrcode-generator';
     var box = el('div', 'ftv-pair-box');
     var left = el('div', 'ftv-pair-qr');
     var right = el('div', 'ftv-pair-text');
-    right.appendChild(el('h1', '', 'Connexion à Free TV'));
+    right.appendChild(el('h1', '', 'Connexion à FreeTV'));
     var ol = el('ol');
     var li1 = el('li', '', 'Scannez le QR code avec votre téléphone, ou ouvrez ');
     li1.appendChild(el('b', 'ftv-pair-url', 'pairing.oqee.net'));

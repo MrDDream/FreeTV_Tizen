@@ -2,7 +2,7 @@
   "name": "freetv-tizen",
   "version": "0.1.0",
   "private": true,
-  "description": "Client Free TV (tv.free.fr recompilé) pour TV Samsung 2017 : Tizen 3.0 / Chromium 47",
+  "description": "Client FreeTV (tv.free.fr recompilé) pour TV Samsung 2017 : Tizen 3.0 / Chromium 47",
   "homepage": "https://mrddream.github.io/FreeTV_Tizen/",
   "repository": {
     "type": "git",
